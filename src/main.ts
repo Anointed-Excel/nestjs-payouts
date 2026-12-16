@@ -4,7 +4,10 @@ import { ValidationPipe } from "@nestjs/common";
 import { AppModule } from "./app.module";
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  // rawBody: true keeps the exact bytes the provider sent, which the webhook
+  // signature must be computed over. Re-serialising the parsed object can
+  // reorder keys and silently break verification.
+  const app = await NestFactory.create(AppModule, { rawBody: true });
 
   // Validation for every endpoint, declared once.
   // whitelist strips any field not declared on the DTO, which matters on a money
